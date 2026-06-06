@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Code — Modern Code Editor</title>
+  <meta name="description" content="Nova Code is a stunning browser-based code editor with syntax highlighting, file explorer, and terminal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Title Bar -->
+  <div class="title-bar" id="title-bar">
+    <div class="title-bar-controls">
+      <div class="dot dot-red" id="btn-close" title="Close"></div>
+      <div class="dot dot-yellow" id="btn-minimize" title="Minimize"></div>
+      <div class="dot dot-green" id="btn-maximize" title="Maximize"></div>
+    </div>
+    <div class="title-bar-text">
+      <span class="title-icon">◈</span>
+      Nova Code
+    </div>
+    <div class="title-bar-actions">
+      <button class="tb-btn" id="toggle-terminal-btn" title="Toggle Terminal (Ctrl+`)">⌥ Terminal</button>
+      <button class="tb-btn" id="run-btn" title="Run Code (Ctrl+Enter)">▶ Run</button>
+    </div>
+  </div>
+
+  <!-- Main Layout -->
+  <div class="app" id="app">
+
+    <!-- Activity Bar -->
+    <div class="activity-bar" id="activity-bar">
+      <div class="ab-section top">
+        <button class="ab-btn active" id="ab-explorer" data-panel="explorer" title="Explorer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="ab-btn" id="ab-search" data-panel="search" title="Search">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="ab-btn" id="ab-git" data-panel="git" title="Source Control">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="3" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="3" stroke="currentColor" stroke-width="2"/><path d="M6 9v6M6 9c4 0 12 2 12-3" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <button class="ab-btn" id="ab-extensions" data-panel="extensions" title="Extensions">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+      </div>
+      <div class="ab-section bottom">
+        <button class="ab-btn" id="ab-settings" title="Settings">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" stroke="currentColor" stroke-width="2"/></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+      <!-- Explorer Panel -->
+      <div class="panel active" id="panel-explorer">
+        <div class="panel-header">
+          <span>EXPLORER</span>
+          <div class="panel-header-actions">
+            <button class="icon-btn" id="new-file-btn" title="New File">+</button>
+            <button class="icon-btn" id="collapse-all-btn" title="Collapse All">⊟</button>
+          </div>
+        </div>
+        <div class="file-tree" id="file-tree"></div>
+      </div>
+
+      <!-- Search Panel -->
+      <div class="panel" id="panel-search">
+        <div class="panel-header"><span>SEARCH</span></div>
+        <div class="search-body">
+          <input class="search-input" id="search-input" placeholder="Search in files…" type="text" />
+          <div class="search-results" id="search-results"></div>
+        </div>
+      </div>
+
+      <!-- Git Panel -->
+      <div class="panel" id="panel-git">
+        <div class="panel-header"><span>SOURCE CONTROL</span></div>
+        <div class="git-body">
+          <div class="git-status">
+            <div class="git-branch">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="2" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="2" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2" stroke="currentColor" stroke-width="2"/><path d="M6 8v8M6 8c4 0 12 0 12-2" stroke="currentColor" stroke-width="2"/></svg>
+              main
+            </div>
+            <div class="git-message">No changes to commit</div>
+            <div class="git-files" id="git-files"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Extensions Panel -->
+      <div class="panel" id="panel-extensions">
+        <div class="panel-header"><span>EXTENSIONS</span></div>
+        <div class="extensions-body">
+          <div class="ext-item installed">
+            <div class="ext-icon" style="background: linear-gradient(135deg,#667eea,#764ba2)">JS</div>
+            <div class="ext-info">
+              <div class="ext-name">JavaScript Syntax</div>
+              <div class="ext-author">Nova Labs · ★ 4.9</div>
+            </div>
+            <button class="ext-btn installed">✓</button>
+          </div>
+          <div class="ext-item installed">
+            <div class="ext-icon" style="background: linear-gradient(135deg,#f093fb,#f5576c)">PY</div>
+            <div class="ext-info">
+              <div class="ext-name">Python Intelligence</div>
+              <div class="ext-author">Nova Labs · ★ 4.8</div>
+            </div>
+            <button class="ext-btn installed">✓</button>
+          </div>
+          <div class="ext-item">
+            <div class="ext-icon" style="background: linear-gradient(135deg,#4facfe,#00f2fe)">TS</div>
+            <div class="ext-info">
+              <div class="ext-name">TypeScript Tools</div>
+              <div class="ext-author">Nova Labs · ★ 4.7</div>
+            </div>
+            <button class="ext-btn">Install</button>
+          </div>
+          <div class="ext-item">
+            <div class="ext-icon" style="background: linear-gradient(135deg,#43e97b,#38f9d7)">GO</div>
+            <div class="ext-info">
+              <div class="ext-name">Go Developer</div>
+              <div class="ext-author">Nova Labs · ★ 4.6</div>
+            </div>
+            <button class="ext-btn">Install</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resize Handle -->
+    <div class="resize-handle" id="sidebar-resize"></div>
+
+    <!-- Editor Area -->
+    <div class="editor-area" id="editor-area">
+      <!-- Tab Bar -->
+      <div class="tab-bar" id="tab-bar">
+        <div class="tabs" id="tabs-container"></div>
+        <div class="tab-bar-actions">
+          <button class="tab-action-btn" id="split-btn" title="Split Editor">⊞</button>
+        </div>
+      </div>
+
+      <!-- Breadcrumb -->
+      <div class="breadcrumb" id="breadcrumb">
+        <span class="bc-item">nova-project</span>
+        <span class="bc-sep">›</span>
+        <span class="bc-item bc-active">welcome.js</span>
+      </div>
+
+      <!-- Editor Pane -->
+      <div class="editor-pane" id="editor-pane">
+        <div class="editor-container" id="editor-container">
+          <div class="line-numbers" id="line-numbers"></div>
+          <div class="code-area">
+            <textarea
+              class="code-editor"
+              id="code-editor"
+              spellcheck="false"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+            ></textarea>
+            <pre class="code-highlight" id="code-highlight" aria-hidden="true"></pre>
+          </div>
+        </div>
+
+        <!-- Welcome Screen (shown when no file open) -->
+        <div class="welcome-screen hidden" id="welcome-screen">
+          <div class="welcome-logo">◈</div>
+          <h1 class="welcome-title">Nova Code</h1>
+          <p class="welcome-subtitle">A modern, blazing-fast code editor</p>
+          <div class="welcome-actions">
+            <button class="welcome-btn primary" id="welcome-new-file">New File</button>
+            <button class="welcome-btn" id="welcome-open">Open Project</button>
+          </div>
+          <div class="welcome-recent">
+            <div class="recent-label">Recent</div>
+            <div class="recent-item" data-file="main.js">main.js — nova-project</div>
+            <div class="recent-item" data-file="app.py">app.py — python-app</div>
+            <div class="recent-item" data-file="index.html">index.html — my-website</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status Bar -->
+      <div class="status-bar" id="status-bar">
+        <div class="status-left">
+          <div class="status-item status-branch">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="2" stroke="currentColor" stroke-width="2.5"/><circle cx="6" cy="18" r="2" stroke="currentColor" stroke-width="2.5"/><circle cx="18" cy="6" r="2" stroke="currentColor" stroke-width="2.5"/><path d="M6 8v8M6 8c4 0 12 0 12-2" stroke="currentColor" stroke-width="2.5"/></svg>
+            main
+          </div>
+          <div class="status-item" id="status-errors">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><line x1="12" y1="8" x2="12" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="16" x2="12.01" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            0 errors, 0 warnings
+          </div>
+        </div>
+        <div class="status-right">
+          <div class="status-item" id="status-cursor">Ln 1, Col 1</div>
+          <div class="status-item" id="status-lang">JavaScript</div>
+          <div class="status-item" id="status-encoding">UTF-8</div>
+          <div class="status-item" id="status-eol">LF</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terminal -->
+  <div class="terminal-panel" id="terminal-panel">
+    <div class="terminal-header">
+      <div class="terminal-tabs">
+        <div class="term-tab active" id="term-tab-1">TERMINAL</div>
+        <div class="term-tab" id="term-tab-2">OUTPUT</div>
+        <div class="term-tab" id="term-tab-3">PROBLEMS</div>
+      </div>
+      <div class="terminal-actions">
+        <button class="term-btn" id="term-clear" title="Clear">⊘</button>
+        <button class="term-btn" id="term-close" title="Close">✕</button>
+      </div>
+    </div>
+    <div class="terminal-body" id="terminal-body">
+      <div class="terminal-output" id="terminal-output"></div>
+      <div class="terminal-input-line">
+        <span class="term-prompt">nova@project <span class="term-dir">~/nova-project</span> $</span>
+        <input class="term-input" id="term-input" type="text" spellcheck="false" autocomplete="off" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Context Menu -->
+  <div class="context-menu hidden" id="context-menu">
+    <div class="ctx-item" data-action="open">Open</div>
+    <div class="ctx-item" data-action="rename">Rename</div>
+    <div class="ctx-sep"></div>
+    <div class="ctx-item" data-action="copy">Copy Path</div>
+    <div class="ctx-item danger" data-action="delete">Delete</div>
+  </div>
+
+  <!-- Notifications -->
+  <div class="notifications" id="notifications"></div>
+
+  <!-- Command Palette -->
+  <div class="cmd-palette-overlay hidden" id="cmd-palette-overlay">
+    <div class="cmd-palette" id="cmd-palette">
+      <div class="cmd-palette-search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input class="cmd-input" id="cmd-input" placeholder="Type a command…" type="text" />
+      </div>
+      <div class="cmd-results" id="cmd-results"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
